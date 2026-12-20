@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sawariya Real Estate Bihar | Dholi, Muzaffarpur</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+              950: '#022c22',
+            },
+            accent: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-brand-900 text-accent-400 flex items-center justify-center shadow-md">
+            <i class="fa-solid fa-house-chimney text-lg"></i>
+          </div>
+          <div class="leading-tight">
+            <span class="block text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">Sawariya Real Estate</span>
+            <span class="block text-[11px] font-semibold text-brand-700 tracking-wide uppercase">Bihar &bull; Dholi, Muzaffarpur</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
+          <a href="#home" class="hover:text-brand-800 transition">Home</a>
+          <a href="#properties" class="hover:text-brand-800 transition">Properties</a>
+          <a href="#about" class="hover:text-brand-800 transition">About</a>
+          <a href="#contact" class="hover:text-brand-800 transition">Contact</a>
+          <button type="button" onclick="openLeadsPanel()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-50 text-brand-900 border border-brand-100 hover:bg-brand-100 font-bold transition">
+            <i class="fa-solid fa-users-viewfinder"></i>
+            <span>Leads Panel</span>
+            <span id="nav-leads-badge" class="hidden bg-accent-500 text-slate-950 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full leading-none">0</span>
+          </button>
+        </nav>
+
+        <!-- Quick Actions & Mobile Toggle -->
+        <div class="flex items-center gap-2">
+          <a href="tel:+917856863226" class="hidden sm:inline-flex items-center gap-1.5 bg-brand-900 hover:bg-brand-800 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
+            <i class="fa-solid fa-phone"></i> 7856863226
+          </a>
+          <a href="https://wa.me/917856863226?text=Namaste%20Sawariya%20Real%20Estate%20Bihar%2C%20mujhe%20property%20ke%20baare%20mein%20jankari%20chahiye." target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center gap-1.5 bg-green-600 hover:bg-green-700 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
+            <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Open menu" class="lg:hidden w-10 h-10 rounded-xl border border-slate-200 text-slate-700 flex items-center justify-center hover:bg-slate-100 transition">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-100 space-y-1.5">
+        <a href="#home" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100">Home</a>
+        <a href="#properties" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100">Properties</a>
+        <a href="#about" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100">About</a>
+        <a href="#contact" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100">Contact</a>
+        <button type="button" onclick="openLeadsPanel()" class="w-full text-left px-3 py-2 rounded-lg text-sm font-bold text-brand-900 bg-brand-50 hover:bg-brand-100 flex items-center justify-between">
+          <span><i class="fa-solid fa-users-viewfinder mr-1.5"></i> Leads Panel</span>
+          <span id="mobile-leads-badge" class="hidden bg-accent-500 text-slate-950 text-[10px] font-extrabold px-2 py-0.5 rounded-full">0</span>
+        </button>
+        <div class="grid grid-cols-2 gap-2 pt-2">
+          <a href="tel:+917856863226" class="bg-brand-900 text-white text-xs font-bold py-2.5 rounded-xl text-center">
+            <i class="fa-solid fa-phone mr-1"></i> 7856863226
+          </a>
+          <a href="tel:+919135635296" class="bg-slate-800 text-white text-xs font-bold py-2.5 rounded-xl text-center">
+            <i class="fa-solid fa-phone mr-1"></i> 9135635296
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative bg-gradient-to-br from-brand-950 via-brand-900 to-slate-900 text-white py-14 sm:py-20 lg:py-24 overflow-hidden">
+    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fbbf24_1px,transparent_1px)] [background-size:24px_24px]"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center">
+        <span class="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-accent-400 text-xs font-bold px-3.5 py-1.5 rounded-full mb-5">
+          <i class="fa-solid fa-location-dot"></i> Dholi, Muzaffarpur, Bihar
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+          Trusted Property Partner in <span class="text-accent-400">Dholi &amp; Muzaffarpur</span>
+        </h1>
+        <p class="mt-4 text-sm sm:text-base text-slate-200 max-w-2xl mx-auto leading-relaxed">
+          Verified residential plots, zameen, independent houses, flats, and commercial shops across Dholi, Muzaffarpur Town, Pusa Road, Sakra, and Mushahari.
+        </p>
+
+        <!-- Dual Quick Contact Pills -->
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <a href="tel:+917856863226" class="inline-flex items-center gap-2 bg-white text-brand-950 hover:bg-slate-100 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow transition">
+            <i class="fa-solid fa-phone text-brand-700"></i> Call: 7856863226
+          </a>
+          <a href="https://wa.me/919135635296?text=Namaste%20Sawariya%20Real%20Estate%20Bihar%2C%20mujhe%20Dholi%2FMuzaffarpur%20mein%20property%20chahiye." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow transition">
+            <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp: 9135635296
+          </a>
+        </div>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="mt-10 max-w-5xl mx-auto bg-white text-slate-800 rounded-2xl p-4 sm:p-5 shadow-2xl border border-slate-100">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+          <div class="lg:col-span-3">
+            <label for="filter-purpose" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Purpose</label>
+            <select id="filter-purpose" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-600">
+              <option value="all">Buy &amp; Rent (All)</option>
+              <option value="Buy">Buy (Kharidna)</option>
+              <option value="Rent">Rent (Kiraya)</option>
+            </select>
+          </div>
+          <div class="lg:col-span-4">
+            <label for="filter-area" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Area / Location</label>
+            <select id="filter-area" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-600">
+              <option value="all">All Areas</option>
+              <option value="Dholi">Dholi</option>
+              <option value="Muzaffarpur Town">Muzaffarpur Town</option>
+              <option value="Pusa Road">Pusa Road</option>
+              <option value="Sakra">Sakra</option>
+              <option value="Mushahari">Mushahari</option>
+            </select>
+          </div>
+          <div class="lg:col-span-3">
+            <label for="filter-budget" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Budget</label>
+            <select id="filter-budget" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-600">
+              <option value="all">Any Budget</option>
+              <option value="under-25">Under ₹25 Lakh (Sale)</option>
+              <option value="25-50">₹25 Lakh – ₹50 Lakh (Sale)</option>
+              <option value="above-50">Above ₹50 Lakh (Sale)</option>
+              <option value="rent-all">Monthly Rent</option>
+            </select>
+          </div>
+          <div class="lg:col-span-2">
+            <button id="search-btn" type="button" class="w-full bg-accent-500 hover:bg-accent-600 text-slate-950 font-extrabold py-3 px-4 rounded-xl shadow transition flex items-center justify-center gap-2 text-sm">
+              <i class="fa-solid fa-magnifying-glass"></i> Search
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Property Listings Section -->
+  <section id="properties" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Featured Listings</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Available Properties</h2>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="results-count" class="text-xs font-semibold text-slate-500 bg-white border border-slate-200 px-3 py-1.5 rounded-full">Showing 6 properties</span>
+        <button id="reset-filters-btn" type="button" class="hidden text-xs font-bold text-brand-800 hover:underline">Reset Filters</button>
+      </div>
+    </div>
+
+    <div id="properties-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Cards injected dynamically -->
+    </div>
+
+    <div id="no-results" class="hidden text-center py-14 bg-white rounded-2xl border border-dashed border-slate-300 mt-6">
+      <i class="fa-regular fa-building text-4xl text-slate-300 mb-3"></i>
+      <h3 class="text-lg font-bold text-slate-900">No matching properties found</h3>
+      <p class="text-sm text-slate-500 mt-1">Try changing your area, purpose, or budget filter.</p>
+      <button type="button" onclick="resetFilters()" class="mt-4 bg-brand-900 text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-brand-800 transition">Show All Properties</button>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-14 sm:py-16 bg-white border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 space-y-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-700">About Us</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Why Choose Sawariya Real Estate Bihar?</h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Based in <strong>Dholi, Muzaffarpur, Bihar</strong>, we help families, investors, and business owners buy, sell, and rent verified properties with complete transparency and local expertise.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+              <i class="fa-solid fa-shield-halved text-brand-700 mt-0.5"></i>
+              <div>
+                <h4 class="text-sm font-bold text-slate-900">Verified Papers</h4>
+                <p class="text-xs text-slate-500">Clear title &amp; trusted local documentation.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+              <i class="fa-solid fa-handshake text-brand-700 mt-0.5"></i>
+              <div>
+                <h4 class="text-sm font-bold text-slate-900">Fair Pricing</h4>
+                <p class="text-xs text-slate-500">Direct deals with honest market guidance.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+          <div class="bg-brand-950 text-white rounded-2xl p-6 text-center shadow-md">
+            <div class="text-3xl font-extrabold text-accent-400">100%</div>
+            <p class="text-xs sm:text-sm text-slate-200 mt-1">Trusted Local Support</p>
+          </div>
+          <div class="bg-slate-900 text-white rounded-2xl p-6 text-center shadow-md">
+            <div class="text-3xl font-extrabold text-accent-400">5+</div>
+            <p class="text-xs sm:text-sm text-slate-200 mt-1">Prime Areas Covered</p>
+          </div>
+          <div class="col-span-2 bg-brand-50 border border-brand-100 rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h4 class="font-bold text-brand-950">Need Site Visit Today?</h4>
+              <p class="text-xs text-slate-600 mt-0.5">Call us directly to schedule a free property visit.</p>
+            </div>
+            <a href="tel:+917856863226" class="bg-brand-900 hover:bg-brand-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
+              <i class="fa-solid fa-phone mr-1"></i> 7856863226
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Inquiry Form Section -->
+  <section id="contact" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Contact Info Card -->
+      <div class="lg:col-span-5 bg-brand-950 text-white rounded-2xl p-6 sm:p-8 shadow-xl space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-accent-400">Contact Us</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Get in Touch</h2>
+          <p class="text-sm text-slate-300 mt-2">Call or WhatsApp us anytime for plot, house, flat, or shop inquiries in Dholi and Muzaffarpur.</p>
+        </div>
+
+        <div class="space-y-4 text-sm">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-accent-400 shrink-0">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <div>
+              <p class="text-xs text-slate-400 font-semibold uppercase">Office Location</p>
+              <p class="font-bold">Dholi, Muzaffarpur, Bihar</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-accent-400 shrink-0">
+              <i class="fa-solid fa-phone"></i>
+            </div>
+            <div class="space-y-1">
+              <p class="text-xs text-slate-400 font-semibold uppercase">Call &amp; WhatsApp Numbers</p>
+              <div class="flex flex-wrap gap-2">
+                <a href="tel:+917856863226" class="font-bold hover:text-accent-400 transition">+91 7856863226</a>
+                <span class="text-slate-500">|</span>
+                <a href="tel:+919135635296" class="font-bold hover:text-accent-400 transition">+91 9135635296</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-2">
+          <a href="https://wa.me/917856863226" target="_blank" rel="noopener noreferrer" class="bg-green-600 hover:bg-green-700 text-white text-xs font-bold py-3 px-3 rounded-xl text-center transition">
+            <i class="fa-brands fa-whatsapp mr-1"></i> WA 7856863226
+          </a>
+          <a href="https://wa.me/919135635296" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-3 px-3 rounded-xl text-center transition">
+            <i class="fa-brands fa-whatsapp mr-1"></i> WA 9135635296
+          </a>
+        </div>
+      </div>
+
+      <!-- Inquiry Form -->
+      <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 shadow-lg border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+          <h3 class="text-xl font-extrabold text-slate-900">Send Inquiry / Save Number</h3>
+          <span class="text-[11px] font-bold bg-brand-50 text-brand-800 border border-brand-100 px-2.5 py-1 rounded-full">
+            <i class="fa-solid fa-database mr-1"></i> Auto-Saves to Leads
+          </span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 mb-5">Enter your details below to request a callback or send directly on WhatsApp.</p>
+
+        <form id="inquiry-form" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="inq-name" class="block text-xs font-semibold text-slate-600 mb-1.5">Full Name *</label>
+              <input id="inq-name" type="text" required placeholder="e.g. Rajesh Kumar" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600" />
+            </div>
+            <div>
+              <label for="inq-phone" class="block text-xs font-semibold text-slate-600 mb-1.5">Mobile Number *</label>
+              <input id="inq-phone" type="tel" required pattern="[0-9+\s\-]{10,15}" placeholder="e.g. 9876543210" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="inq-interest" class="block text-xs font-semibold text-slate-600 mb-1.5">Interest</label>
+              <select id="inq-interest" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-600">
+                <option value="Buy">Buy (Kharidna)</option>
+                <option value="Sell">Sell (Bechna)</option>
+                <option value="Rent">Rent (Kiraya)</option>
+              </select>
+            </div>
+            <div>
+              <label for="inq-area" class="block text-xs font-semibold text-slate-600 mb-1.5">Preferred Area</label>
+              <select id="inq-area" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-600">
+                <option>Dholi</option>
+                <option>Muzaffarpur Town</option>
+                <option>Pusa Road</option>
+                <option>Sakra</option>
+                <option>Mushahari</option>
+              </select>
+            </div>
+            <div>
+              <label for="inq-whatsapp-target" class="block text-xs font-semibold text-slate-600 mb-1.5">WhatsApp To</label>
+              <select id="inq-whatsapp-target" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-600">
+                <option value="917856863226">7856863226</option>
+                <option value="919135635296">9135635296</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="inq-requirement" class="block text-xs font-semibold text-slate-600 mb-1.5">Message / Requirement *</label>
+            <textarea id="inq-requirement" rows="3" required placeholder="e.g. Looking for a 2 Kattha residential plot near Dholi Market..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600 resize-none"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="submit" data-action="save-only" class="w-full bg-brand-900 hover:bg-brand-800 text-white font-bold py-3.5 px-5 rounded-xl shadow transition flex items-center justify-center gap-2 text-sm">
+              <i class="fa-solid fa-floppy-disk"></i> Save Number / Callback
+            </button>
+            <button type="submit" data-action="save-wa" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3.5 px-5 rounded-xl shadow transition flex items-center justify-center gap-2 text-sm">
+              <i class="fa-brands fa-whatsapp text-lg"></i> Save &amp; Send WhatsApp
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clean Footer -->
+  <footer class="bg-slate-950 text-slate-300 py-10 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <h3 class="text-lg font-extrabold text-white">Sawariya Real Estate Bihar</h3>
+        <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+          Your trusted property partner for plots, houses, flats, and commercial shops in Dholi, Muzaffarpur, Bihar.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-sm font-bold text-white mb-3">Quick Links</h4>
+        <ul class="space-y-1.5 text-xs">
+          <li><a href="#home" class="hover:text-accent-400 transition">Home</a></li>
+          <li><a href="#properties" class="hover:text-accent-400 transition">Properties</a></li>
+          <li><a href="#about" class="hover:text-accent-400 transition">About Us</a></li>
+          <li><a href="#contact" class="hover:text-accent-400 transition">Contact</a></li>
+          <li><button type="button" onclick="openLeadsPanel()" class="text-accent-400 hover:underline font-bold">Leads Panel (Admin)</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-sm font-bold text-white mb-3">Contact Details</h4>
+        <p class="text-xs text-slate-400"><i class="fa-solid fa-location-dot text-accent-400 mr-1.5"></i> Dholi, Muzaffarpur, Bihar</p>
+        <div class="mt-2 space-y-1 text-xs">
+          <a href="tel:+917856863226" class="block hover:text-accent-400"><i class="fa-solid fa-phone mr-1.5"></i> +91 7856863226 (Call &amp; WhatsApp)</a>
+          <a href="tel:+919135635296" class="block hover:text-accent-400"><i class="fa-solid fa-phone mr-1.5"></i> +91 9135635296 (Call &amp; WhatsApp)</a>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-6 border-t border-slate-800 text-center text-xs text-slate-500">
+      &copy; 2026 Sawariya Real Estate Bihar. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Floating Quick-Action Buttons -->
+  <div class="fixed bottom-5 right-4 z-30 flex flex-col gap-2.5">
+    <a href="https://wa.me/917856863226?text=Namaste%20Sawariya%20Real%20Estate%20Bihar" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-12 h-12 rounded-full bg-green-600 hover:bg-green-700 text-white shadow-lg flex items-center justify-center transition hover:scale-105">
+      <i class="fa-brands fa-whatsapp text-2xl"></i>
+    </a>
+    <a href="tel:+917856863226" aria-label="Call Now" class="w-12 h-12 rounded-full bg-brand-900 hover:bg-brand-800 text-white shadow-lg flex items-center justify-center transition hover:scale-105">
+      <i class="fa-solid fa-phone text-lg"></i>
+    </a>
+  </div>
+
+  <!-- Property Detail Modal -->
+  <div id="property-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-slate-950/75 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="relative">
+        <img id="modal-image" src="" alt="Property" class="w-full h-56 sm:h-72 object-cover" onerror="this.src='https://placehold.co/800x500/064e3b/fbbf24?text=Sawariya+Real+Estate'" />
+        <button type="button" onclick="closeModal()" aria-label="Close modal" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-900/70 hover:bg-slate-900 text-white flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <span id="modal-badge" class="absolute bottom-3 left-3 bg-accent-500 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full shadow">Buy</span>
+      </div>
+      <div class="p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h3 id="modal-title" class="text-xl sm:text-2xl font-extrabold text-slate-900"></h3>
+            <p id="modal-location" class="text-xs sm:text-sm text-slate-500 mt-0.5"></p>
+          </div>
+          <div id="modal-price" class="text-xl font-extrabold text-brand-800"></div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5 text-center bg-slate-50 p-3 rounded-xl border border-slate-100 text-xs">
+          <div>
+            <span class="block text-slate-400">Type</span>
+            <strong id="modal-type" class="text-slate-900"></strong>
+          </div>
+          <div>
+            <span class="block text-slate-400">Area</span>
+            <strong id="modal-area" class="text-slate-900"></strong>
+          </div>
+          <div>
+            <span class="block text-slate-400">Status</span>
+            <strong class="text-brand-700">Available</strong>
+          </div>
+        </div>
+
+        <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+
+        <!-- Dual Contact Actions -->
+        <div class="pt-4 border-t border-slate-100 space-y-2.5">
+          <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Direct Contact for This Property</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <a id="modal-call-1" href="tel:+917856863226" class="bg-brand-900 hover:bg-brand-800 text-white font-bold py-2.5 px-4 rounded-xl text-center text-xs transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-phone"></i> Call 7856863226
+            </a>
+            <a id="modal-wa-1" href="#" target="_blank" rel="noopener noreferrer" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2.5 px-4 rounded-xl text-center text-xs transition flex items-center justify-center gap-2">
+              <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp 7856863226
+            </a>
+            <a id="modal-call-2" href="tel:+919135635296" class="bg-slate-800 hover:bg-slate-900 text-white font-bold py-2.5 px-4 rounded-xl text-center text-xs transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-phone"></i> Call 9135635296
+            </a>
+            <a id="modal-wa-2" href="#" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-center text-xs transition flex items-center justify-center gap-2">
+              <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp 9135635296
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Request Callback Form -->
+        <div class="pt-4 border-t border-slate-100">
+          <h4 class="font-bold text-slate-900 text-sm mb-2">
+            <i class="fa-solid fa-phone-volume text-accent-600 mr-1.5"></i> Request a Callback for This Property
+          </h4>
+          <form id="modal-callback-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <input id="modal-cb-name" type="text" required placeholder="Your Name" class="sm:col-span-4 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600" />
+            <input id="modal-cb-phone" type="tel" required pattern="[0-9+\s\-]{10,15}" placeholder="Mobile Number" class="sm:col-span-4 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600" />
+            <button type="submit" class="sm:col-span-4 bg-accent-500 hover:bg-accent-600 text-slate-950 font-extrabold py-2.5 px-4 rounded-xl text-xs transition">Save Number</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leads Panel (Admin Dashboard Modal) -->
+  <div id="leads-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-slate-950/80 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl max-w-5xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-brand-950 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="text-lg sm:text-xl font-extrabold flex items-center gap-2">
+            <i class="fa-solid fa-users-viewfinder text-accent-400"></i> Leads Panel (Admin Dashboard)
+          </h3>
+          <p class="text-xs text-slate-300 mt-0.5">Sawariya Real Estate Bihar &bull; Saved Customer Numbers &amp; Inquiries</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="exportLeadsToCSV()" class="bg-accent-500 hover:bg-accent-600 text-slate-950 text-xs font-bold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+            <i class="fa-solid fa-file-csv"></i> Export CSV
+          </button>
+          <button type="button" onclick="closeLeadsPanel()" aria-label="Close leads panel" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 text-xs font-semibold">
+          <span class="bg-white border border-slate-200 px-3 py-1.5 rounded-lg">
+            Total: <strong id="leads-total-count" class="text-brand-800">0</strong>
+          </span>
+          <span class="bg-white border border-slate-200 px-3 py-1.5 rounded-lg">
+            Pending: <strong id="leads-pending-count" class="text-accent-600">0</strong>
+          </span>
+        </div>
+        <input id="leads-search" type="text" placeholder="Search name, number, area..." class="w-full sm:w-64 bg-white border border-slate-200 rounded-xl px-3.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-brand-600" />
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto flex-1 bg-slate-50/60">
+        <div id="leads-loading" class="text-center py-10 text-sm text-slate-500">
+          <i class="fa-solid fa-spinner fa-spin mr-2"></i> Loading saved leads...
+        </div>
+        <div id="leads-empty" class="hidden text-center py-12 bg-white rounded-2xl border border-dashed border-slate-300">
+          <i class="fa-regular fa-address-book text-3xl text-slate-300 mb-3"></i>
+          <h4 class="font-bold text-slate-900">No saved leads yet</h4>
+          <p class="text-xs text-slate-500 mt-1">Customer numbers submitted via the Inquiry or Callback form will appear here.</p>
+        </div>
+        <div id="leads-list" class="space-y-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-5 py-3 rounded-xl shadow-2xl border border-slate-700">
+    <span id="toast-message">Saved successfully!</span>
+  </div>
+
+  <!-- App Logic -->
+  <script>
+    const PROPERTIES = [
+      {
+        id: 1,
+        title: "Prime Residential Plot near Dholi Market",
+        purpose: "Buy",
+        type: "Plot",
+        areaGroup: "Dholi",
+        location: "Main Road, Dholi, Muzaffarpur",
+        priceLabel: "₹18 Lakh",
+        priceNum: 18,
+        areaSize: "1.5 Kattha (2040 sq. ft.)",
+        image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80",
+        description: "East-facing residential plot with wide approach road, ready for immediate registry and house construction near Dholi Market and school."
+      },
+      {
+        id: 2,
+        title: "3 BHK Independent House in Muzaffarpur",
+        purpose: "Buy",
+        type: "House",
+        areaGroup: "Muzaffarpur Town",
+        location: "Mithanpura, Muzaffarpur Town",
+        priceLabel: "₹62 Lakh",
+        priceNum: 62,
+        areaSize: "1850 sq. ft.",
+        image: "https://images.unsplash.com/photo-1568605114967-8130f3a3bc4a?auto=format&fit=crop&w=900&q=80",
+        description: "Newly built modern 3 BHK house with car parking, modular kitchen, borewell, and gated boundary in a peaceful family colony."
+      },
+      {
+        id: 3,
+        title: "Commercial Highway Plot on Pusa Road",
+        purpose: "Buy",
+        type: "Commercial",
+        areaGroup: "Pusa Road",
+        location: "NH Highway, Pusa Road, Muzaffarpur",
+        priceLabel: "₹35 Lakh",
+        priceNum: 35,
+        areaSize: "2 Kattha (2720 sq. ft.)",
+        image: "https://images.unsplash.com/photo-1582407947304-fd86f028f716?auto=format&fit=crop&w=900&q=80",
+        description: "Ideal commercial land for showroom, godown, hospital, or petrol-side business with high highway frontage and clear papers."
+      },
+      {
+        id: 4,
+        title: "2 BHK Family Flat for Rent",
+        purpose: "Rent",
+        type: "Flat",
+        areaGroup: "Muzaffarpur Town",
+        location: "Kalyani Chowk, Muzaffarpur Town",
+        priceLabel: "₹9,500 / month",
+        priceNum: 0,
+        areaSize: "1050 sq. ft.",
+        image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80",
+        description: "Spacious 2 BHK apartment with 24/7 water supply, balcony, two-wheeler parking, and easy access to market and coaching centers."
+      },
+      {
+        id: 5,
+        title: "Affordable Zameen near Sakra Station",
+        purpose: "Buy",
+        type: "Plot",
+        areaGroup: "Sakra",
+        location: "Sakra, Muzaffarpur",
+        priceLabel: "₹14 Lakh",
+        priceNum: 14,
+        areaSize: "1 Kattha (1360 sq. ft.)",
+        image: "https://images.unsplash.com/photo-1628624747186-a941c476b7ef?auto=format&fit=crop&w=900&q=80",
+        description: "Best investment plot near Sakra railway station with developing residential surroundings and instant possession."
+      },
+      {
+        id: 6,
+        title: "Main Road Commercial Shop for Rent",
+        purpose: "Rent",
+        type: "Commercial",
+        areaGroup: "Mushahari",
+        location: "Mushahari Block Road, Muzaffarpur",
+        priceLabel: "₹12,000 / month",
+        priceNum: 0,
+        areaSize: "400 sq. ft.",
+        image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80",
+        description: "Ground-floor main road shop suitable for medical store, office, grocery, or mobile showroom with high footfall."
+      }
+    ];
+
+    const gridEl = document.getElementById('properties-grid');
+    const resultsCountEl = document.getElementById('results-count');
+    const noResultsEl = document.getElementById('no-results');
+    const resetBtn = document.getElementById('reset-filters-btn');
+    const filterPurpose = document.getElementById('filter-purpose');
+    const filterArea = document.getElementById('filter-area');
+    const filterBudget = document.getElementById('filter-budget');
+    let currentModalProperty = null;
+
+    // Mobile Menu Toggle
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    function renderProperties(list) {
+      resultsCountEl.textContent = `Showing ${list.length} ${list.length === 1 ? 'property' : 'properties'}`;
+      if (list.length === 0) {
+        gridEl.innerHTML = '';
+        noResultsEl.classList.remove('hidden');
+        return;
+      }
+      noResultsEl.classList.add('hidden');
+      gridEl.innerHTML = list.map(p => {
+        const waMsg = encodeURIComponent(`Namaste Sawariya Real Estate Bihar, I am interested in: ${p.title} (${p.location}) - ${p.priceLabel}`);
+        return `
+          <article class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition flex flex-col">
+            <div class="relative h-52 overflow-hidden bg-slate-100">
+              <img src="${p.image}" alt="${p.title}" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/800x500/064e3b/fbbf24?text=Sawariya+Real+Estate'" />
+              <span class="absolute top-3 left-3 bg-brand-950/90 text-accent-400 text-[11px] font-bold px-2.5 py-1 rounded-full">${p.purpose}</span>
+              <span class="absolute top-3 right-3 bg-white/95 text-slate-900 text-[11px] font-bold px-2.5 py-1 rounded-full">${p.type}</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <div class="text-lg font-extrabold text-brand-800">${p.priceLabel}</div>
+              <h3 class="font-bold text-slate-900 text-base mt-1 line-clamp-1">${p.title}</h3>
+              <p class="text-xs text-slate-500 mt-1"><i class="fa-solid fa-location-dot text-accent-600 mr-1"></i> ${p.location}</p>
+              <p class="text-xs text-slate-600 font-semibold mt-2"><i class="fa-solid fa-ruler-combined text-brand-700 mr-1"></i> ${p.areaSize}</p>
+              <div class="mt-auto pt-4 flex items-center gap-2">
+                <button type="button" onclick="openModal(${p.id})" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold py-2.5 rounded-xl transition">View Details</button>
+                <a href="tel:+917856863226" title="Call 7856863226" class="w-10 h-10 bg-brand-900 hover:bg-brand-800 text-white rounded-xl flex items-center justify-center transition"><i class="fa-solid fa-phone text-xs"></i></a>
+                <a href="https://wa.me/917856863226?text=${waMsg}" target="_blank" rel="noopener noreferrer" title="WhatsApp 7856863226" class="w-10 h-10 bg-green-600 hover:bg-green-700 text-white rounded-xl flex items-center justify-center transition"><i class="fa-brands fa-whatsapp text-base"></i></a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function applyFilters() {
+      const purpose = filterPurpose.value;
+      const area = filterArea.value;
+      const budget = filterBudget.value;
+      resetBtn.classList.toggle('hidden', purpose === 'all' && area === 'all' && budget === 'all');
+
+      const filtered = PROPERTIES.filter(p => {
+        const matchPurpose = purpose === 'all' || p.purpose === purpose;
+        const matchArea = area === 'all' || p.areaGroup === area;
+        let matchBudget = true;
+        if (budget === 'rent-all') matchBudget = p.purpose === 'Rent';
+        else if (budget === 'under-25') matchBudget = p.purpose === 'Buy' && p.priceNum < 25;
+        else if (budget === '25-50') matchBudget = p.purpose === 'Buy' && p.priceNum >= 25 && p.priceNum <= 50;
+        else if (budget === 'above-50') matchBudget = p.purpose === 'Buy' && p.priceNum > 50;
+        return matchPurpose && matchArea && matchBudget;
+      });
+      renderProperties(filtered);
+    }
+
+    function resetFilters() {
+      filterPurpose.value = 'all';
+      filterArea.value = 'all';
+      filterBudget.value = 'all';
+      applyFilters();
+    }
+
+    document.getElementById('search-btn').addEventListener('click', () => {
+      applyFilters();
+      document.getElementById('properties').scrollIntoView({ behavior: 'smooth' });
+    });
+    filterPurpose.addEventListener('change', applyFilters);
+    filterArea.addEventListener('change', applyFilters);
+    filterBudget.addEventListener('change', applyFilters);
+    resetBtn.addEventListener('click', resetFilters);
+
+    // Property Detail Modal
+    const modal = document.getElementById('property-modal');
+    function openModal(id) {
+      const p = PROPERTIES.find(item => item.id === id);
+      if (!p) return;
+      currentModalProperty = p;
+      document.getElementById('modal-image').src = p.image;
+      document.getElementById('modal-badge').textContent = p.purpose;
+      document.getElementById('modal-title').textContent = p.title;
+      document.getElementById('modal-location').textContent = p.location;
+      document.getElementById('modal-price').textContent = p.priceLabel;
+      document.getElementById('modal-type').textContent = p.type;
+      document.getElementById('modal-area').textContent = p.areaSize;
+      document.getElementById('modal-desc').textContent = p.description;
+      const msg = encodeURIComponent(`Namaste Sawariya Real Estate Bihar, I want details about: ${p.title} (${p.location}) - ${p.priceLabel}`);
+      document.getElementById('modal-wa-1').href = `https://wa.me/917856863226?text=${msg}`;
+      document.getElementById('modal-wa-2').href = `https://wa.me/919135635296?text=${msg}`;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+    // Leads Panel Open/Close
+    const leadsModal = document.getElementById('leads-modal');
+    function openLeadsPanel() {
+      leadsModal.classList.remove('hidden');
+      leadsModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      if (window.renderLeadsDashboard) window.renderLeadsDashboard();
+    }
+    function closeLeadsPanel() {
+      leadsModal.classList.add('hidden');
+      leadsModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+    leadsModal.addEventListener('click', e => { if (e.target === leadsModal) closeLeadsPanel(); });
+
+    // Toast
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3500);
+    }
+
+    // Main Inquiry Form
+    document.getElementById('inquiry-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const action = e.submitter?.dataset?.action || 'save-wa';
+      const name = document.getElementById('inq-name').value.trim();
+      const phone = document.getElementById('inq-phone').value.trim();
+      const interest = document.getElementById('inq-interest').value;
+      const area = document.getElementById('inq-area').value;
+      const targetWa = document.getElementById('inq-whatsapp-target').value;
+      const message = document.getElementById('inq-requirement').value.trim();
+
+      const saved = await window.saveLeadToDB({ name, phone, interest, area, message, source: 'Inquiry Form' });
+      if (action === 'save-wa') {
+        const waText = encodeURIComponent(`Namaste Sawariya Real Estate Bihar,\n\nName: ${name}\nPhone: ${phone}\nInterest: ${interest}\nArea: ${area}\nRequirement: ${message}`);
+        showToast(saved ? `Saved & opening WhatsApp for ${name}...` : `Opening WhatsApp for ${name}...`);
+        window.open(`https://wa.me/${targetWa}?text=${waText}`, '_blank', 'noopener,noreferrer');
+      } else {
+        showToast(saved ? `Thank you ${name}! Your number has been saved.` : `Could not save right now. Please call 7856863226.`);
+      }
+      e.target.reset();
+    });
+
+    // Modal Callback Form
+    document.getElementById('modal-callback-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const name = document.getElementById('modal-cb-name').value.trim();
+      const phone = document.getElementById('modal-cb-phone').value.trim();
+      const title = currentModalProperty ? currentModalProperty.title : 'General Property';
+      const area = currentModalProperty ? `${currentModalProperty.areaGroup} (${title})` : 'Dholi';
+      const interest = currentModalProperty ? currentModalProperty.purpose : 'Buy';
+
+      const saved = await window.saveLeadToDB({ name, phone, interest, area, message: `Callback requested for: ${title}`, source: 'Property Callback' });
+      showToast(saved ? `Callback request saved for ${name}!` : `Could not save right now. Please call 7856863226.`);
+      e.target.reset();
+    });
+
+    renderProperties(PROPERTIES);
+  </script>
+
+  <!-- Firebase Firestore Persistence for Leads Panel -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'sawariya-real-estate-bihar';
+    let db = null;
+    let currentUser = null;
+    let allLeads = [];
+    let pendingDeleteId = null;
+
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === 'undefined') {
+          document.getElementById('leads-loading')?.classList.add('hidden');
+          window.renderLeadsDashboard();
+          return;
+        }
+        const app = initializeApp(JSON.parse(__firebase_config));
+        db = getFirestore(app);
+        const auth = getAuth(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          currentUser = (await signInWithCustomToken(auth, __initial_auth_token)).user;
+        } else {
+          currentUser = (await signInAnonymously(auth)).user;
+        }
+
+        if (!currentUser) return;
+        onSnapshot(
+          collection(db, 'artifacts', appId, 'public', 'data', 'leads'),
+          snap => {
+            allLeads = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            allLeads.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+            updateBadges();
+            window.renderLeadsDashboard();
+          },
+          err => {
+            console.error('Leads listener error:', err);
+            const el = document.getElementById('leads-loading');
+            if (el) el.textContent = 'Unable to load leads.';
+          }
+        );
+      } catch (err) {
+        console.error('Firebase init error:', err);
+        const el = document.getElementById('leads-loading');
+        if (el) el.textContent = 'Database connection unavailable.';
+      }
+    }
+
+    window.saveLeadToDB = async function (data) {
+      if (!currentUser || !db) return false;
+      try {
+        await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'leads'), {
+          name: data.name,
+          phone: data.phone,
+          interest: data.interest || 'Buy',
+          area: data.area || 'Dholi',
+          message: data.message || '',
+          source: data.source || 'Website',
+          status: 'Pending',
+          createdAtMs: Date.now(),
+          createdAtText: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })
+        });
+        return true;
+      } catch (err) {
+        console.error('Save lead error:', err);
+        return false;
+      }
+    };
+
+    window.toggleLeadStatus = async function (id, status) {
+      if (!currentUser || !db) return;
+      await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'leads', id), {
+        status: status === 'Contacted' ? 'Pending' : 'Contacted'
+      });
+    };
+
+    window.requestDeleteLead = id => { pendingDeleteId = id; window.renderLeadsDashboard(); };
+    window.cancelDeleteLead = () => { pendingDeleteId = null; window.renderLeadsDashboard(); };
+    window.confirmDeleteLead = async function (id) {
+      if (!currentUser || !db) return;
+      await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'leads', id));
+      pendingDeleteId = null;
+    };
+
+    function updateBadges() {
+      const pending = allLeads.filter(l => l.status !== 'Contacted').length;
+      ['nav-leads-badge', 'mobile-leads-badge'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = pending;
+        el.classList.toggle('hidden', pending === 0);
+      });
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    window.renderLeadsDashboard = function () {
+      const listEl = document.getElementById('leads-list');
+      const emptyEl = document.getElementById('leads-empty');
+      const loadEl = document.getElementById('leads-loading');
+      if (loadEl) loadEl.classList.add('hidden');
+      if (!listEl) return;
+
+      const q = (document.getElementById('leads-search')?.value || '').trim().toLowerCase();
+      const filtered = allLeads.filter(l =>
+        !q || [l.name, l.phone, l.area, l.interest, l.message].some(v => String(v || '').toLowerCase().includes(q))
+      );
+
+      document.getElementById('leads-total-count').textContent = allLeads.length;
+      document.getElementById('leads-pending-count').textContent = allLeads.filter(l => l.status !== 'Contacted').length;
+
+      if (filtered.length === 0) {
+        emptyEl.classList.remove('hidden');
+        listEl.innerHTML = '';
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      listEl.innerHTML = filtered.map(l => {
+        const cleanPhone = String(l.phone || '').replace(/[^\d+]/g, '');
+        const waPhone = cleanPhone.replace(/^\+/, '');
+        const isDone = l.status === 'Contacted';
+        const isDel = pendingDeleteId === l.id;
+        const waText = encodeURIComponent(`Namaste ${l.name || ''}, Sawariya Real Estate Bihar se baat kar rahe hain regarding your ${l.interest || 'property'} inquiry in ${l.area || 'Dholi/Muzaffarpur'}.`);
+        return `
+          <div class="bg-white rounded-2xl p-4 border ${isDone ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200'} shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h4 class="font-bold text-slate-900">${escapeHtml(l.name)}</h4>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-accent-500/20 text-accent-600">${escapeHtml(l.interest)}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${isDone ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${isDone ? 'Contacted' : 'Pending'}</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600">
+                <span class="font-bold text-brand-900"><i class="fa-solid fa-phone mr-1"></i>${escapeHtml(l.phone)}</span>
+                <span><i class="fa-solid fa-location-dot mr-1 text-accent-600"></i>${escapeHtml(l.area)}</span>
+                <span><i class="fa-regular fa-clock mr-1"></i>${escapeHtml(l.createdAtText || '')}</span>
+              </div>
+              ${l.message ? `<p class="text-xs text-slate-600 pt-0.5">${escapeHtml(l.message)}</p>` : ''}
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <a href="tel:${escapeHtml(cleanPhone)}" class="bg-brand-900 hover:bg-brand-800 text-white text-xs font-bold px-3 py-2 rounded-xl transition"><i class="fa-solid fa-phone mr-1"></i>Call</a>
+              <a href="https://wa.me/${waPhone}?text=${waText}" target="_blank" rel="noopener noreferrer" class="bg-green-600 hover:bg-green-700 text-white text-xs font-bold px-3 py-2 rounded-xl transition"><i class="fa-brands fa-whatsapp mr-1"></i>WhatsApp</a>
+              <button type="button" onclick="toggleLeadStatus('${escapeHtml(l.id)}', '${escapeHtml(l.status || 'Pending')}')" class="bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-bold px-3 py-2 rounded-xl transition">${isDone ? 'Mark Pending' : 'Mark Contacted'}</button>
+              ${isDel ? `
+                <button type="button" onclick="confirmDeleteLead('${escapeHtml(l.id)}')" class="bg-red-600 text-white text-xs font-bold px-3 py-2 rounded-xl">Confirm</button>
+                <button type="button" onclick="cancelDeleteLead()" class="bg-slate-200 text-slate-700 text-xs font-bold px-2.5 py-2 rounded-xl">Cancel</button>
+              ` : `
+                <button type="button" onclick="requestDeleteLead('${escapeHtml(l.id)}')" title="Delete" class="bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold px-2.5 py-2 rounded-xl"><i class="fa-solid fa-trash"></i></button>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+    };
+
+    window.exportLeadsToCSV = function () {
+      if (!allLeads.length) return;
+      const headers = ['Name', 'Mobile Number', 'Interest', 'Area/Property', 'Message', 'Status', 'Date/Time', 'Source'];
+      const rows = allLeads.map(l => [l.name, l.phone, l.interest, l.area, l.message, l.status || 'Pending', l.createdAtText || '', l.source || ''].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
+      const blob = new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `sawariya-leads-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    };
+
+    document.getElementById('leads-search')?.addEventListener('input', () => window.renderLeadsDashboard());
+    initFirebase();
+  </script>
+</body>
+</html>
